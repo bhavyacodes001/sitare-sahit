@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Spectrum Skills
 
-## Getting Started
+Accessible, sensory-friendly mini games to help autistic learners build skills through play.
 
-First, run the development server:
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Add a new game
+1. Add a game entry in `src/data/games.ts` (id, slug, title, description, category, difficulty, icon).
+2. Create the interactive component in `src/games/<GameName>.tsx` and export a default client component.
+3. Update `src/app/games/[slug]/page.tsx` to lazy-load your new component based on `slug`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
+- `src/app/` — Next.js App Router pages and API routes
+- `src/components/` — UI and layout components
+- `src/data/games.ts` — Games catalog data
+- `src/games/` — Interactive game components
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
+- `npm run dev` — start dev server
+- `npm run build` — build for production
+- `npm run start` — run production server
+- `npm run lint` — lint code
+- `npm run typecheck` — type-only check
+- `npm run format` — format files with Prettier
 
-## Learn More
+## Accessibility notes
+- Large touch targets and generous spacing
+- Calm colors and clear focus states
+- Polite live regions for feedback
+- Client filters avoid sudden page reloads
 
-To learn more about Next.js, take a look at the following resources:
+## API
+- `GET /api/games` — list available games
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+- Ready for Vercel. Add project and deploy.
